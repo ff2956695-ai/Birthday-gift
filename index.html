@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- saved from url=(0042)file:///C:/Users/dell/Documents/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        overflow-x: hidden;
+        text-align: center;
+        color: white;
+    }
+
+    .container {
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-weight: normal;
+        font-size: 1.3rem;
+    }
+
+    .message {
+        margin-top: 30px;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .heart {
+        font-size: 40px;
+        animation: heartbeat 1s infinite;
+    }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+    @media (max-width: 480px) {
+        h1 { font-size: 1.8rem; }
+        .message { font-size: 1rem; }
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti" width="1272" height="668"></canvas>
+
+<div class="container">
+    <h1>Happy Birthday My Love 🎉</h1>
+    <h2>For Yazid, the universe I'd choose in every lifetime.</h2>
+
+    <div class="heart">❤️</div>
+
+    <div class="message">
+        Today isn’t just your birthday, it’s the day my favorite constellation in this endless galaxy was born.
+        <br><br>
+        You’re not just my comfort and my happiness  you’re the reason I smile at my phone like a fool, you are my 	sun, my moon and my stars. The way 	you talk, the way you laugh, the way you look at me it does 	something to my heart every single time.Evry day I spend whith you is the new best day of my life.
+	You make my hardest days softer and my good days unforgettable. And let’s be honest being yours is my 	favorite thing🥹.
+        <br><br>
+        I’m so grateful for your strength, your ambition, and the way you love me. But today, I celebrate the man 	who makes my heart beat faster without even trying.
+	I pray this year brings you everything you dream of  success, peace, confidence  and reminds you that love 	changes our brain,the way we move and talk.Love livs in our spirt and graces us with its presence each 	day, until death inchallah.
+        <br><br>
+        No matter where life takes us, just know that you are my today and all of my tomorrows. 
+        <br><br>
+        Happy Birthday,Yazid. I love you more than words can explain and maybe a little more than I should. 💕
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+    const numberOfPieces = 150;
+
+    for (let i = 0; i < numberOfPieces; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 8 + 2,
+            speed: Math.random() * 3 + 1,
+            color: `hsl(${Math.random() * 360}, 100%, 70%)`
+        });
+    }
+
+    function updateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+            p.y += p.speed;
+
+            if (p.y > canvas.height) {
+                p.y = 0;
+                p.x = Math.random() * canvas.width;
+            }
+        });
+
+        requestAnimationFrame(updateConfetti);
+    }
+
+    updateConfetti();
+
+    window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+</script>
+
+
+</body></html>
